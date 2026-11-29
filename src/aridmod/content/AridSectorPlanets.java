@@ -62,6 +62,7 @@ public class AridSectorPlanets {
                 r.teams.get(r.waveTeam).rtsAi = true;
                 r.lighting = true;
                 r.ambientLight = ASPal.earthlyM.cpy().a(0.5f);
+                r.teams.get(Team.derelict).protectCores = true;
             };
             unlockedOnLand.add(AridSectorBlocks.coreOccupation);
         }};
