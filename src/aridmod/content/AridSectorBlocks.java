@@ -745,7 +745,7 @@ public class AridSectorBlocks {
             requirements(Category.effect, with(AridSectorItems.itemClay, 800, Items.silicon, 800, AridSectorItems.carapace, 360));
             alwaysUnlocked = true;
             isFirstTier = true;
-            health = 2400;
+            health = 3200;
             size = 4;
             absorbLasers = true;
             itemCapacity = 2000;

@@ -109,7 +109,7 @@ public class AridSectorUnitTypes {
             outlineColor = ASPal.resilientD;
             range = 12f;
             faceTarget = true;
-            fogRadius = 120f;
+            fogRadius = 12f;
             researchCostMultiplier = 0f;
             abilities.add(new MoveEffectAbility(0f, -7f, ASPal.biomaterialX, Fx.missileTrailShort, 4f){{
                 teamColor = false;
@@ -289,7 +289,7 @@ public class AridSectorUnitTypes {
                     lifetime = 70f;
                     shootEffect = Fx.shootScepterSecondary;
                     smokeEffect = Fx.shootSmokeSquare;
-                    splashDamage = 120f;
+                    splashDamage = 80f;
                     splashDamageRadius = 30f;
                     frontColor = ASPal.electricL;
                     hitSound = Sounds.none;
@@ -340,7 +340,7 @@ public class AridSectorUnitTypes {
             }});
         }};
         tenant = new ErekirUnitType("tenant") {{
-            coreUnitDock = true;
+            coreUnitDock = false;
 
             range = 80f;
             faceTarget = true;
