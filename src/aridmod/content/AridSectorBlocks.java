@@ -286,9 +286,9 @@ public class AridSectorBlocks {
             researchCost = with(AridSectorItems.itemClay, 8);
         }};
         hydrocarbonBore = new BeamDrill("hydrocarbon-bore"){{
-            requirements(Category.production, with(AridSectorItems.itemClay, 30, AridSectorItems.aluminium, 15));
+            requirements(Category.production, with(AridSectorItems.itemClay, 40, AridSectorItems.aluminium, 25));
             consumePower(0.5f);
-            drillTime = 420f;
+            drillTime = 480f;
 
             tier = 3;
             size = 3;
@@ -314,7 +314,7 @@ public class AridSectorBlocks {
         }};
         // Power
         ventDelver = new ThermalGenerator("vent-delver"){{
-            requirements(Category.power, with(AridSectorItems.itemClay, 20, AridSectorItems.aluminium, 8));
+            requirements(Category.power, with(AridSectorItems.itemClay, 40, AridSectorItems.aluminium, 20));
             attribute = Attribute.steam;
             group = BlockGroup.liquids;
             displayEfficiencyScale = 1f / 9f;
@@ -370,7 +370,7 @@ public class AridSectorBlocks {
         }};
         // Liquid
         ventRig = new AttributeCrafter("vent-rig"){{
-            requirements(Category.liquid, with(AridSectorItems.itemClay, 30, Items.silicon, 8));
+            requirements(Category.liquid, with(AridSectorItems.itemClay, 40, Items.silicon, 15));
             attribute = Attribute.steam;
             group = BlockGroup.liquids;
             minEfficiency = 9f - 0.0001f;
