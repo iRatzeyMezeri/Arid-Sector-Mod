@@ -59,7 +59,7 @@ public class AridSectorPlanets {
                 r.onlyDepositCore = true;
                 r.coreIncinerates = true;
                 r.coreCapture = false;
-                r.enemyCoreBuildRadius = 25;
+                r.enemyCoreBuildRadius = 37.5f;
                 r.teams.get(r.waveTeam).rtsAi = true;
                 r.lighting = true;
                 r.ambientLight = ASPal.earthlyM.cpy().a(0.5f);

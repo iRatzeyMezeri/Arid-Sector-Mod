@@ -288,7 +288,7 @@ public class AridSectorBlocks {
         hydrocarbonBore = new BeamDrill("hydrocarbon-bore"){{
             requirements(Category.production, with(AridSectorItems.itemClay, 30, AridSectorItems.aluminium, 15));
             consumePower(0.5f);
-            drillTime = 320f;
+            drillTime = 420f;
 
             tier = 3;
             size = 3;

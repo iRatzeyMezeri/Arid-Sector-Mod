@@ -285,11 +285,11 @@ public class AridSectorUnitTypes {
                 cooldownTime = 60f;
                 targetAir = false;
 
-                bullet = new ArtilleryBulletType(3f, 40){{
+                bullet = new ArtilleryBulletType(3f, 30){{
                     lifetime = 70f;
                     shootEffect = Fx.shootScepterSecondary;
                     smokeEffect = Fx.shootSmokeSquare;
-                    splashDamage = 80f;
+                    splashDamage = 70f;
                     splashDamageRadius = 30f;
                     frontColor = ASPal.electricL;
                     hitSound = Sounds.none;
