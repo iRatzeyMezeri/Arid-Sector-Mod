@@ -37,11 +37,13 @@ public class AridSectorBlocks {
     public static Block
             // Environment
     // Floors
-    navystone, flint, gravel, clay, roughClay, clumpSoil, decayedSand, decayedDust, tealstone, taintedTealstone, purpurite, purpuricDirt, floorSolvent,
+    navystone, bubblestone, flint, gravel, clay, roughClay, clumpSoil, decayedSand, decayedDust, tealstone, taintedTealstone, purpurite, purpuricDirt, floorSolvent,
     // Walls
-    navystoneWall, flintWall, clayWall, clumpSoilWall, decayedSandWall, tealstoneWall, taintedTealstoneWall, purpuriteWall,
+    navystoneWall, bubblestoneWall, flintWall, clayWall, clumpSoilWall, decayedSandWall, tealstoneWall, taintedTealstoneWall, purpuriteWall,
     // Boulders
     navystoneBoulder, flintBoulder, clayBoulder, clumpSoilBoulder, siliconRemains, tealstoneBoulder, taintedTealstoneBoulder, purpuriteBoulder,
+    // Props
+    frozenBubbles, stillFlint,
     // Vents
     navystoneVent, flintVent, clayVent, decayedVent, tealstoneVent, purpuriteVent,
     // Ores
@@ -70,6 +72,9 @@ public class AridSectorBlocks {
     public static void load(){
         // Environment
         navystone = new Floor("navystone"){{
+            variants = 3;
+        }};
+        bubblestone = new Floor("bubblestone"){{
             variants = 3;
         }};
         flint = new Floor("flint"){{
@@ -119,6 +124,9 @@ public class AridSectorBlocks {
             statusDuration = 60f;
         }};
         navystoneWall = new StaticWall("navystone-wall"){{
+            variants = 2;
+        }};
+        bubblestoneWall = new StaticWall("bubblestone-wall"){{
             variants = 2;
         }};
         flintWall = new StaticWall("flint-wall"){{
@@ -188,6 +196,18 @@ public class AridSectorBlocks {
             variants = 2;
             purpurite.asFloor().decoration = this;
             purpuricDirt.asFloor().decoration = this;
+        }};
+        frozenBubbles = new TallBlock("frozen-bubbles"){{
+            variants = 2;
+            clipSize = 96f;
+            shadowAlpha = 0.5f;
+            shadowOffset = -2.5f;
+        }};
+        stillFlint = new TallBlock("still-flint"){{
+            variants = 2;
+            clipSize = 96f;
+            shadowAlpha = 0.5f;
+            shadowOffset = -2.5f;
         }};
         navystoneVent = new SteamVent("navystone-vent"){{
                 parent = blendGroup = navystone;
