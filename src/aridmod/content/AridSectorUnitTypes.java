@@ -229,7 +229,7 @@ public class AridSectorUnitTypes {
             legGroupSize = 3;
             legStraightness = 0.6f;
             baseLegStraightness = 0.6f;
-            legMaxLength = 4f;
+            legMaxLength = 3f;
             researchCostMultiplier = 0f;
 
             stepSound = Sounds.walkerStepSmall;
@@ -254,9 +254,9 @@ public class AridSectorUnitTypes {
             outlineColor = ASPal.resilientD;
 
             legCount = 6;
-            legLength = 4f;
-            legForwardScl = 0.6f;
-            legMoveSpace = 3f;
+            legLength = 12f;
+            legForwardScl = 0.3f;
+            legMoveSpace = 2f;
             rippleScale = 0.8f;
             stepShake = 0.2f;
             legExtension = -2f;
