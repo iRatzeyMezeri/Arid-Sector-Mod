@@ -28,6 +28,7 @@ import aridmod.ASPal.*;
 
 import static arc.graphics.g2d.Draw.color;
 import static arc.graphics.g2d.Lines.stroke;
+import static arc.math.Angles.randLenVectors;
 
 public class AridSectorUnitTypes {
 
@@ -39,7 +40,7 @@ public class AridSectorUnitTypes {
             //Aerial
             thriller,
             // Mech
-            bulk,
+            pyrocorist, warden,
             //Core
             tenant;
 
@@ -47,7 +48,7 @@ public class AridSectorUnitTypes {
         serf = new UnitType("serf"){{
             researchCostMultiplier = 0.5f;
             constructor = MechUnit::create;
-            speed = 0.6f;
+            speed = 0.8f;
             armor = 3;
             hitSize = 7f;
             health = 360;
@@ -94,7 +95,7 @@ public class AridSectorUnitTypes {
             researchCostMultiplier = 0.5f;
             accel = 0.09f;
             drag = 0.09f;
-            speed = 1.6f;
+            speed = 2f;
             rotateSpeed = 3f;
             canDrown = false;
             shadowElevation = 0.1f;
@@ -173,7 +174,7 @@ public class AridSectorUnitTypes {
         thriller = new UnitType("thriller"){{
             aiController = SuicideAI::new;
 
-            speed = 1f;
+            speed = 1.2f;
             researchCostMultiplier = 0f;
             hitSize = 12f;
             health = 40;
@@ -215,10 +216,10 @@ public class AridSectorUnitTypes {
                 }};
             }});
         }};
-        bulk = new ErekirUnitType("bulk"){{
+        warden = new ErekirUnitType("bulk"){{
             constructor = LegsUnit::create;
             drag = 0.1f;
-            speed = 0.6f;
+            speed = 0.5f;
             hitSize = 12f;
             health = 480;
             armor = 4f;
@@ -261,7 +262,7 @@ public class AridSectorUnitTypes {
             legExtension = -2f;
             legBaseOffset = 6f;
 
-            legSplashDamage = 24;
+            legSplashDamage = 12;
             legSplashRange = 8;
             drownTimeMultiplier = 0.5f;
 
@@ -339,6 +340,88 @@ public class AridSectorUnitTypes {
                 }};
             }});
         }};
+
+        pyrocorist = new ErekirUnitType("pyrocorist"){{
+            constructor = LegsUnit::create;
+            drag = 0.1f;
+            speed = 1f;
+            hitSize = 14f;
+            health = 360;
+            armor = 3f;
+
+            legCount = 4;
+            legLength = 16f;
+            lockLegBase = true;
+            legContinuousMove = true;
+            legExtension = -3f;
+            legBaseOffset = 5f;
+            legMaxLength = 1.1f;
+            legMinLength = 0.2f;
+            legLengthScl = 0.95f;
+            legForwardScl = 0.4f;
+            researchCostMultiplier = 0f;
+
+            stepSound = Sounds.walkerStepSmall;
+            stepSoundVolume = 0.4f;
+            stepSoundPitch = 1f;
+            hovering = true;
+
+            rotateSpeed = 2.1f;
+            outlineColor = ASPal.resilientD;
+
+
+            legSplashDamage = 32;
+            legSplashRange = 8;
+            drownTimeMultiplier = 0.5f;
+
+            shadowElevation = 0.4f;
+            groundLayer = Layer.legUnit;
+
+            weapons.add(new Weapon("arid-sector-pyrocorist-flamethrower"){{
+                shootSound = Sounds.shootFlame;
+                mirror = false;
+                top = true;
+                faceTarget = true;
+                outlineColor = ASPal.resilientD;
+
+                x = 4f;
+                y = 0f;
+                shootY = 3f;
+                recoil = 1f;
+                reload = 15f;
+                shake = 1f;
+                targetAir = true;
+                inaccuracy = 15f;
+                shootCone = 30f;
+
+                bullet = new BulletType(3f, 21f){{
+                    hitSize = 7f;
+                    lifetime = 30f;
+                    collidesAir = true;
+                    statusDuration = 60f * 4;
+                    hitEffect = Fx.hitFlamePlasma;
+                    ejectEffect = Fx.none;
+                    despawnEffect = Fx.none;
+                    status = StatusEffects.burning;
+                    keepVelocity = false;
+                    hittable = false;
+                    shootEffect = new Effect(32f, 80f, e -> {
+                        color(Color.white, ASPal.accentedLM, Color.gray, e.fin());
+
+                        randLenVectors(e.id, 8, e.finpow() * 120f, e.rotation, 20f, (x, y) -> {
+                            Fill.circle(e.x + x, e.y + y, 0.65f + e.fout() * 1.5f);
+                            Drawf.light(e.x + x, e.y + y, 16f * e.fout(), Pal.heal, 0.6f);
+                        });
+
+                        randLenVectors(e.id, 8, e.finpow() * 120f, e.rotation, 20f, (x, y) -> {
+                            Fill.circle(e.x + x, e.y + y, 0.65f + e.fout() * 1.5f);
+                            Drawf.light(e.x + x, e.y + y, 16f * e.fout(), Pal.heal, 0.6f);
+                        });
+                    });
+                }};
+            }});
+        }};
+
         tenant = new ErekirUnitType("tenant") {{
             coreUnitDock = false;
 
