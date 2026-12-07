@@ -38,7 +38,7 @@ public class AridSectorUnitTypes {
             //Walker
             serf,
             //Hover
-            pioneer,
+            pioneer, uran,
             //Aerial
             thriller,
             // Mech
@@ -52,7 +52,7 @@ public class AridSectorUnitTypes {
             constructor = MechUnit::create;
             speed = 0.8f;
             armor = 3;
-            hitSize = 7f;
+            hitSize = 8f;
             health = 360;
             stepSoundVolume = 0.4f;
             outlineColor = ASPal.resilientD;
@@ -60,22 +60,26 @@ public class AridSectorUnitTypes {
             researchCostMultiplier = 0f;
 
             weapons.add(new Weapon("arid-sector-serf-laser-rifle"){{
-                reload = 36f;
-                x = 4f;
-                y = 0.5f;
-                layerOffset = -0.0001f;
-                top = false;
+                reload = 72f;
+                x = 0.4f;
+                y = -1f;
+                layerOffset = 0.0001f;
+                top = true;
                 shootSound = Sounds.shootAvert;
                 shootY = 6f;
                 recoil = 2f;
                 alternate = false;
-                mirror = true;
+                mirror = false;
                 faceTarget = true;
                 outlineColor = ASPal.resilientD;
+                shootX = 3f;
+
+                shoot.shots = 2;
+                shoot.shotDelay = 12f;
 
                 bullet = new ShrapnelBulletType(){{
                     length = 90f;
-                    damage = 14f;
+                    damage = 22f;
                     width = 3f;
                     serrationLenScl = 2f;
                     serrationSpaceOffset = 6f;
@@ -105,7 +109,7 @@ public class AridSectorUnitTypes {
             moveSoundVolume = 0.25f;
             moveSoundPitchMin = 0.7f;
             moveSoundPitchMax = 1.5f;
-            hitSize = 7f;
+            hitSize = 8f;
             health = 80;
             hovering = true;
             flying = false;
@@ -121,7 +125,7 @@ public class AridSectorUnitTypes {
             parts.addAll(
                     new HoverPart(){{
                         x = 3f;
-                        y = 1f;
+                        y = -1.5f;
                         mirror = true;
                         radius = 6f;
                         phase = 90f;
@@ -131,7 +135,7 @@ public class AridSectorUnitTypes {
                     }},
                     new HoverPart(){{
                         x = 0f;
-                        y = -3f;
+                        y = -4f;
                         mirror = false;
                         radius = 6f;
                         phase = 90f;
@@ -170,6 +174,59 @@ public class AridSectorUnitTypes {
                     pierce = false;
                 }};
             }});
+
+        }};
+
+        uran = new ErekirUnitType("uran"){{
+            constructor = ElevationMoveUnit::create;
+            researchCostMultiplier = 0.5f;
+            accel = 0.09f;
+            drag = 0.09f;
+            speed = 1.4f;
+            rotateSpeed = 3f;
+            canDrown = false;
+            shadowElevation = 0.1f;
+            moveSound = Sounds.loopExtract;
+            moveSoundVolume = 0.25f;
+            moveSoundPitchMin = 0.7f;
+            moveSoundPitchMax = 1.5f;
+            hitSize = 8f;
+            health = 140;
+            hovering = true;
+            flying = false;
+            outlineColor = ASPal.resilientD;
+            range = 40f;
+            faceTarget = true;
+            fogRadius = 12f;
+            researchCostMultiplier = 0f;
+            abilities.addAll(new MoveEffectAbility(0f, -7f, ASPal.femdecalX, Fx.missileTrailShort, 4f){
+                {
+                    teamColor = true;
+                }},
+                new EnergyFieldAbility(8f, 60f, 48f){{
+                    statusDuration = 0f;
+                    maxTargets = 6;
+                    color = ASPal.femdecalL;
+                    effectRadius = 1.5f;
+                    blinkSize = -0.2f;
+                    sectors = 6;
+                    healPercent = 0;
+                    canHeal = false;
+                }},
+                    new StatusFieldAbility(AridSectorStatusEffects.accelerated, 60f * 6, 60f * 6f, 48f)
+            );
+
+            parts.addAll(
+                    new HoverPart(){{
+                        y = -4f;
+                        mirror = false;
+                        radius = 8f;
+                        phase = 90f;
+                        stroke = 2f;
+                        layerOffset = -0.001f;
+                        color = ASPal.femdecalX;
+                    }}
+            );
 
         }};
 
@@ -215,6 +272,7 @@ public class AridSectorUnitTypes {
                     fragBullets = 3;
                     fragOnHit = false;
                     fragOnDespawn = true;
+                    makeFire = true;
                 }};
             }});
         }};

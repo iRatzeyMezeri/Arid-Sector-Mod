@@ -34,5 +34,10 @@ public class ASPal {
             biomaterialM = Color.valueOf("61338f"),
             biomaterialLM = Color.valueOf("9240b3"),
             biomaterialL = Color.valueOf("bb4ecc"),
-            biomaterialX = Color.valueOf("d57fe2");
+            biomaterialX = Color.valueOf("d57fe2"),
+
+            femdecalD = Color.valueOf("893260"),
+            femdecalM = Color.valueOf("c6448d"),
+            femdecalL = Color.valueOf("ef7ab8"),
+            femdecalX = Color.valueOf("f29dca");
 }

@@ -18,7 +18,7 @@ import static arc.graphics.g2d.Draw.color;
 
 public class AridSectorStatusEffects {
     public static StatusEffect
-        safe, wardenSentried, dissolving, marked;
+        safe, wardenSentried, dissolving, marked, accelerated;
 
     public static void load(){
         safe = new StatusEffect("safe"){{
@@ -38,6 +38,9 @@ public class AridSectorStatusEffects {
             color = ASPal.biomaterialL;
             effect = Fx.colorSpark;
             outline = false;
+        }};
+        accelerated = new StatusEffect("accelerated"){{
+            speedMultiplier = 1.2f;
         }};
         marked = new StatusEffect("marked"){{
             intervalDamageTime = 30f;
