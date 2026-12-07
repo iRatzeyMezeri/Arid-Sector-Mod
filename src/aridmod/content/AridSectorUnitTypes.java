@@ -6,6 +6,8 @@ import arc.graphics.g2d.*;
 import arc.math.*;
 import arc.math.geom.*;
 import arc.struct.Seq;
+import aridmod.entities.abilities.SentryShieldAbility;
+import aridmod.type.SentryWeapon;
 import mindustry.*;
 import mindustry.ai.UnitStance;
 import mindustry.ai.types.*;
@@ -237,18 +239,20 @@ public class AridSectorUnitTypes {
             stepSoundPitch = 1f;
             hovering = true;
 
-            abilities.add(new ShieldArcAbility(){{
-                region = "arid-sector-bulk-shield";
-                radius = 13f;
-                angle = 82f;
-                regen = 15f / 60f;
-                cooldown = 60f * 6f;
-                max = 360f;
-                y = -8f;
-                width = 2f;
-                whenShooting = false;
-                chanceDeflect = 1f;
-            }});
+            abilities.add(
+                    new SentryShieldAbility(){{
+                        enabledStatus = AridSectorStatusEffects.safe;
+                        region = "arid-sector-bulk-shield";
+                        radius = 13f;
+                        angle = 82f;
+                        regen = 15f / 60f;
+                        cooldown = 60f * 6f;
+                        max = 360f;
+                        y = -8f;
+                        width = 2f;
+                        whenShooting = false;
+                        chanceDeflect = 1f;
+                    }});
 
             rotateSpeed = 2.1f;
             outlineColor = ASPal.resilientD;

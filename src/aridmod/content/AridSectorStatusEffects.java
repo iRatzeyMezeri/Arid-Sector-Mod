@@ -18,7 +18,7 @@ import static arc.graphics.g2d.Draw.color;
 
 public class AridSectorStatusEffects {
     public static StatusEffect
-        safe, dissolving, marked;
+        safe, wardenSentried, dissolving, marked;
 
     public static void load(){
         safe = new StatusEffect("safe"){{
@@ -30,6 +30,7 @@ public class AridSectorStatusEffects {
             effectChance = 0.01f;
             damage = -0.05f;
         }};
+        wardenSentried = new StatusEffect("warden-sentried");
         dissolving = new StatusEffect("dissolving"){{
             speedMultiplier = 0.6f;
             intervalDamageTime = 30f;
