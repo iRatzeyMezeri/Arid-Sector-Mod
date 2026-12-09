@@ -37,7 +37,7 @@ public class AridSectorBlocks {
     public static Block
             // Environment
     // Floors
-    navystone, bubblestone, flint, gravel, clay, roughClay, clumpSoil, decayedSand, decayedDust, tealstone, taintedTealstone, purpurite, purpuricDirt, floorSolvent,
+    navystone, bubblestone, flint, gravel, clay, roughClay, clumpSoil, decayedSand, decayedDust, tealstone, taintedTealstone, purpurite, purpuricDirt, floorSolvent, floorSimmer,
     // Walls
     navystoneWall, bubblestoneWall, flintWall, clayWall, clumpSoilWall, decayedSandWall, tealstoneWall, taintedTealstoneWall, purpuriteWall,
     // Boulders
@@ -121,6 +121,18 @@ public class AridSectorBlocks {
             albedo = 0.9f;
             obstructsLight = true;
             status = AridSectorStatusEffects.dissolving;
+            statusDuration = 60f;
+        }};
+        floorSimmer = new Floor("floor-simmer"){{
+            liquidDrop = AridSectorLiquids.simmer;
+            variants = 1;
+            speedMultiplier = 0.7f;
+            isLiquid = true;
+            drownTime = 200f;
+            cacheLayer = CacheLayers.slag;
+            albedo = 0.9f;
+            obstructsLight = true;
+            status = StatusEffects.wet;
             statusDuration = 60f;
         }};
         navystoneWall = new StaticWall("navystone-wall"){{
