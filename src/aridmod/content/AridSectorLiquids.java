@@ -6,10 +6,13 @@ import mindustry.type.*;
 
 public class AridSectorLiquids {
     public static Liquid
-        solvent;
+        solvent, simmer;
 
     public static void load() {
         solvent = new Liquid("solvent"){{
+
+        }};
+        simmer = new Liquid("simmer"){{
 
         }};
     }
