@@ -208,6 +208,7 @@ public class AridSectorUnitTypes {
                     maxTargets = 6;
                     color = ASPal.femdecalL;
                     effectRadius = 1.5f;
+                    y = -3;
                     blinkSize = -0.2f;
                     sectors = 6;
                     healPercent = 0;
