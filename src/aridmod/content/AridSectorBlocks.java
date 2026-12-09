@@ -131,6 +131,7 @@ public class AridSectorBlocks {
             drownTime = 200f;
             albedo = 0.9f;
             obstructsLight = true;
+            cacheLayer = CacheLayer.normal;
             status = StatusEffects.wet;
             statusDuration = 60f;
         }};
