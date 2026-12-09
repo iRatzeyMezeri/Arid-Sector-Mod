@@ -27,6 +27,9 @@ public class AridSectorItems {
         opticGel = new Item("optic-gel", Color.valueOf("efa1a3")) {{
             hardness = 2;
         }};
+        cobalt = new Item("cobalt", Color.valueOf("8065c4")) {{
+            hardness = 2;
+        }};
 
         aridsectorItems.addAll(
                 aluminium, itemClay, carapace, opticGel
