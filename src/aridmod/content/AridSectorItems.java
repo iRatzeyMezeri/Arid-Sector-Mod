@@ -8,7 +8,7 @@ import mindustry.type.*;
 
 public class AridSectorItems {
     public static Item
-            aluminium, itemClay, carapace;
+            aluminium, itemClay, carapace, opticGel, cobalt, pyratite, ionizedRods, rubidium, plastanium, exoskeletonShard;
 
     public static final Seq<Item> aridsectorItems = new Seq<>();
 
@@ -24,9 +24,12 @@ public class AridSectorItems {
         carapace = new Item("carapace", ASPal.biomaterialLM) {{
             hardness = 2;
         }};
+        opticGel = new Item("optic-gel", Color.valueOf("efa1a3")) {{
+            hardness = 2;
+        }};
 
         aridsectorItems.addAll(
-                aluminium, itemClay, carapace
+                aluminium, itemClay, carapace, opticGel
         );
     }
 }
