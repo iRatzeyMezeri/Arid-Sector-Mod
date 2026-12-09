@@ -129,7 +129,6 @@ public class AridSectorBlocks {
             speedMultiplier = 0.7f;
             isLiquid = true;
             drownTime = 200f;
-            cacheLayer = CacheLayer.slag;
             albedo = 0.9f;
             obstructsLight = true;
             status = StatusEffects.wet;
