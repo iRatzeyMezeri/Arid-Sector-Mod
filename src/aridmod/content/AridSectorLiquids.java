@@ -10,10 +10,10 @@ public class AridSectorLiquids {
 
     public static void load() {
         solvent = new Liquid("solvent"){{
-            color = Color.valueOf("9240b3")
+            color = Color.valueOf("9240b3");
         }};
         simmer = new Liquid("simmer"){{
-            color = Color.valueOf("b1d3e2")
+            color = Color.valueOf("b1d3e2");
         }};
     }
 }
