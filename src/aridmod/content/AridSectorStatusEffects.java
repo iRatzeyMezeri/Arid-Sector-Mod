@@ -41,6 +41,7 @@ public class AridSectorStatusEffects {
         }};
         accelerated = new StatusEffect("accelerated"){{
             speedMultiplier = 1.2f;
+            outline = false;
         }};
         marked = new StatusEffect("marked"){{
             intervalDamageTime = 30f;
