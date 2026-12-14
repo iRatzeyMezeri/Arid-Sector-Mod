@@ -409,7 +409,9 @@ public class AridSectorBlocks {
             baseEfficiency = 0f;
             displayEfficiency = false;
             craftEffect = Fx.turbinegenerate;
-            drawer = new DrawMulti( new DrawDefault(), new DrawBlurSpin("-rotator", 6f), new DrawRegion("-top"));
+            drawer = new DrawMulti( new DrawDefault(),new DrawLiquidRegion("-liquid"){{
+                drawLiquid = AridSectorLiquids.biofluid;
+            }}, new DrawBlurSpin("-rotator", 6f), new DrawRegion("-top"));
             craftTime = 120f;
             size = 3;
             ambientSound = Sounds.loopHum;
