@@ -8,7 +8,12 @@ import mindustry.type.*;
 
 public class AridSectorItems {
     public static Item
-            aluminium, itemClay, carapace, opticGel, cobalt, pyratite, ionizedRods, rubidium, plastanium, exoskeletonShard;
+            // ores
+            aluminium, itemClay, /*silicon,*/ cobalt, rubidium,
+            // craftables
+            carapace, opticGel, ionizedRods, /*plastanium,*/ exoskeletonShard,
+            // ammos
+            shellMaterial, /*pyratite,*/ corronite, fragshevite, /*blastCompound,*/ volatinite;
 
     public static final Seq<Item> aridsectorItems = new Seq<>();
 
