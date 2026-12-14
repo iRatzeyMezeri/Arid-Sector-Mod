@@ -411,8 +411,8 @@ public class AridSectorBlocks {
             craftEffect = Fx.turbinegenerate;
             drawer = new DrawMulti( new DrawDefault(), new DrawLiquidRegion(AridSectorLiquids.biofluid){{
                 suffix = "-liquid";
-                alpha = 0.5f;
-            }}, new DrawBlurSpin("-rotator", 6f), new DrawRegion("-top"));
+                alpha = 0.8f;
+            }}, new DrawBlurSpin("-rotator", 2f), new DrawRegion("-top"));
             craftTime = 120f;
             size = 3;
             ambientSound = Sounds.loopHum;
