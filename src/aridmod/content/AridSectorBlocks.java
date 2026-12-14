@@ -329,7 +329,7 @@ public class AridSectorBlocks {
             laserWidth = 0.7f;
             itemCapacity = 20;
 
-            consumeLiquid(Liquids.oil, 2f / 60f);
+            consumeLiquid(AridSectorLiquids.biofluid, 2f / 60f);
         }};
 
         clayExtractor = new WallCrafter("clay-extractor"){{
@@ -395,10 +395,10 @@ public class AridSectorBlocks {
             generateEffect = Fx.turbinegenerate;
             ambientSoundVolume = 0.12f;
 
-            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidRegion(Liquids.oil), new DrawDefault(), new DrawArcSmelt(), new DrawGlowRegion("-glow"){{color = ASPal.accentedL;}});
+            drawer = new DrawMulti(new DrawRegion("-bottom"), new DrawLiquidRegion(AridSectorLiquids.biofluid), new DrawDefault(), new DrawArcSmelt(), new DrawGlowRegion("-glow"){{color = ASPal.accentedL;}});
 
             consumeItem(AridSectorItems.aluminium);
-            consumeLiquid(Liquids.oil, 18f/60f);
+            consumeLiquid(AridSectorLiquids.biofluid, 18f/60f);
         }};
         // Liquid
         ventRig = new AttributeCrafter("vent-rig"){{
@@ -419,7 +419,7 @@ public class AridSectorBlocks {
             hasLiquids = true;
             boostScale = 1f / 9f;
             itemCapacity = 0;
-            outputLiquid = new LiquidStack(Liquids.oil, 12f / 60f);
+            outputLiquid = new LiquidStack(AridSectorLiquids.biofluid, 12f / 60f);
             liquidCapacity = 60f;
             squareSprite = false;
         }};
@@ -729,7 +729,7 @@ public class AridSectorBlocks {
                         glowScale = 6f;
                     }});
 
-            consumeLiquid(Liquids.oil, 18f/60f);
+            consumeLiquid(AridSectorLiquids.biofluid, 18f/60f);
             consumePower(180f/60f);
             consumeItem(Items.silicon, 5);
         }};
