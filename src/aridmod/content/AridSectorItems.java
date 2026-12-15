@@ -13,7 +13,7 @@ public class AridSectorItems {
             // craftables
             carapace, opticGel, ionizedRods, /*plastanium,*/ exoskeletonShard,
             // ammos
-            shellMaterial, /*pyratite,*/ corronite, fragshevite, /*blastCompound,*/ volatinite;
+            shellMaterial, /*pyratite,*/ corronite, fragsnap, arcitine, volatinite;
 
     public static final Seq<Item> aridsectorItems = new Seq<>();
 

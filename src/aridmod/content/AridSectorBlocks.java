@@ -58,7 +58,7 @@ public class AridSectorBlocks {
     // Liquid
     ventRig, drainway, drainwayJunction, drainwayRouter, drainwayBridge, resilientLiquidContainer,
     // Turrets
-    amp, atmos, centigrade, hertz,
+    amp, atmos, centigrade, hertz, newton, lumen, league,
     // Crafting
     biomaterialRestorationBed,
     // Defense
