@@ -715,8 +715,8 @@ public class AridSectorBlocks {
                     pierce = true;
                     buildingDamageMultiplier = 0.2f;
                     width = height = 0.2f;
-                    shrinkX = shrinkY = 10f;
-                    sprite = "ring-item";
+                    shrinkX = shrinkY = 100f;
+                    sprite = "large-orb";
                     hitColor = lightColor = ASPal.accentedL;
                     ammoMultiplier = 0.4f;
                     statusDuration = 60f * 4f;
@@ -736,11 +736,17 @@ public class AridSectorBlocks {
                 );
             }};
             size = 3;
-            reload = 3f;
+            reload = 12f;
             inaccuracy = 3f;
             recoil = 1f;
             liquidCapacity = 50f;
-            shootEffect = Fx.shootPyraFlame;
+            shootEffect = new Effect(33f, 80f, e -> {
+                color(Pal.lightPyraFlame, Pal.darkPyraFlame, Color.gray, e.fin());
+        
+                randLenVectors(e.id, 13, e.finpow() * 70f, e.rotation*10, 10f, (x, y) -> {
+                    Fill.circle(e.x + x, e.y + y, 0.65f + e.fout() * 1.6f);
+                });
+            }).followParent(false),
             range = 160f;
             health = 840;
         }};
