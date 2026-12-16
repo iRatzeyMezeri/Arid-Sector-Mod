@@ -714,8 +714,8 @@ public class AridSectorBlocks {
                     drag = 0.001f;
                     pierce = true;
                     buildingDamageMultiplier = 0.2f;
-                    width = height = 0.2f;
-                    shrinkX = shrinkY = 100f;
+                    width = height = 2f;
+                    shrinkX = shrinkY = 40f;
                     sprite = "large-orb";
                     hitColor = lightColor = ASPal.accentedL;
                     ammoMultiplier = 0.4f;
