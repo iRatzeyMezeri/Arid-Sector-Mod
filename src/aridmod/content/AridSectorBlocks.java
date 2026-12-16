@@ -701,6 +701,48 @@ public class AridSectorBlocks {
 
             coolant = consume(new ConsumeLiquid(Liquids.water, 15f / 60f));
         }};
+        
+        centigrade = new LiquidTurret("tsunami"){{
+            requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGlass, 60, Items.silicon, 120)));
+            ammo(
+                AridSectorLiquids.biofluid, new BasicBulletType{{
+                    lifetime = 40f;
+                    speed = 4f;
+                    knockback = 1.7f;
+                    drag = 0.001f;
+                    pierce = true;
+                    buildingDamageMultiplier = 0.2f;
+                    width = height = 0.2f;
+                    shrinkX = shrinkY = 0.01f;
+                    sprite = "ring-item";
+                    hitColor = lightColor = ASPal.accentedL;
+                    ammoMultiplier = 0.4f;
+                    statusDuration = 60f * 4f;
+                    status = StatusEffects.burning;
+                    damage = 4f;
+                    layer = Layer.bullet - 2f;
+                }}
+            );
+            drawer = new DrawTurret("resilient-"){{
+                parts.addAll(
+                        new RegionPart("-swing"){{
+                            progress = PartProgress.recoil;
+                            under = false;
+                            moveRot = -2f;
+                            mirror = true;
+                        }}
+                );
+            }};
+            size = 3;
+            reload = 3f;
+            inaccuracy = 3f;
+            recoil = 1f;
+            liquidCapacity = 50f;
+            shootEffect = Fx.shootPyraFlame;
+            range = 160f;
+            health = 840;
+        }};
+
         // Crafting
         biomaterialRestorationBed = new GenericCrafter("biomaterial-reconstruction-bed"){{
             requirements(Category.crafting, with(Items.silicon, 80, AridSectorItems.itemClay, 60, AridSectorItems.aluminium, 80));
