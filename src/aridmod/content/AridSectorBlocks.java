@@ -740,13 +740,8 @@ public class AridSectorBlocks {
             inaccuracy = 3f;
             recoil = 1f;
             liquidCapacity = 50f;
-            shootEffect = new Effect(33f, 80f, e -> {
-                color(Pal.lightPyraFlame, Pal.darkPyraFlame, Color.gray, e.fin());
-        
-                randLenVectors(e.id, 13, e.finpow() * 70f, e.rotation*10, 10f, (x, y) -> {
-                    Fill.circle(e.x + x, e.y + y, 0.65f + e.fout() * 1.6f);
-                });
-            }).followParent(false);
+            useColor = ASPal.accentedL;
+            shootEffect = Fx.shootBigColor;
             range = 160f;
             health = 840;
         }};
