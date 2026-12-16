@@ -746,7 +746,7 @@ public class AridSectorBlocks {
                 randLenVectors(e.id, 13, e.finpow() * 70f, e.rotation*10, 10f, (x, y) -> {
                     Fill.circle(e.x + x, e.y + y, 0.65f + e.fout() * 1.6f);
                 });
-            }).followParent(false),
+            }).followParent(false);
             range = 160f;
             health = 840;
         }};
