@@ -551,7 +551,7 @@ public class AridSectorBlocks {
                         fragOnAbsorb = true;
                         fragBullet = new LightningBulletType(){{
                                 damage = 8;
-                                lightningLength = 6.5f;
+                                lightningLength = 6f;
                                 collidesAir = true;
                                 buildingDamageMultiplier = 0.4f;
                                 pierceCap = 5;
