@@ -678,6 +678,7 @@ public class AridSectorBlocks {
             coolantMultiplier = 15f;
             shootSound = Sounds.door;
             shake = 1f;
+            outlineColor = ASPal.resilientD;
             ammoPerShot = 3;
             drawer = new DrawTurret("resilient-"){{
                 parts.addAll(
@@ -703,6 +704,7 @@ public class AridSectorBlocks {
         }};
         
         centigrade = new LiquidTurret("centigrade"){{
+            outlineColor = ASPal.resilientD;
             requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGel, 60, Items.silicon, 120));
             ammo(
                 AridSectorLiquids.biofluid, new BasicBulletType(){{
@@ -713,7 +715,7 @@ public class AridSectorBlocks {
                     pierce = true;
                     buildingDamageMultiplier = 0.2f;
                     width = height = 0.2f;
-                    shrinkX = shrinkY = 0.01f;
+                    shrinkX = shrinkY = 10f;
                     sprite = "ring-item";
                     hitColor = lightColor = ASPal.accentedL;
                     ammoMultiplier = 0.4f;
@@ -725,10 +727,10 @@ public class AridSectorBlocks {
             );
             drawer = new DrawTurret("resilient-"){{
                 parts.addAll(
-                        new RegionPart("-swing"){{
+                        new RegionPart("-wing"){{
                             progress = PartProgress.recoil;
                             under = false;
-                            moveRot = -2f;
+                            moveRot = -6f;
                             mirror = true;
                         }}
                 );
