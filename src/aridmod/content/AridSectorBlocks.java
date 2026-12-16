@@ -740,7 +740,7 @@ public class AridSectorBlocks {
             inaccuracy = 3f;
             recoil = 1f;
             liquidCapacity = 50f;
-            useColor = ASPal.accentedL;
+            lightColor = ASPal.accentedL;
             shootEffect = Fx.shootBigColor;
             range = 80f;
             health = 840;
