@@ -703,7 +703,7 @@ public class AridSectorBlocks {
         }};
         
         centigrade = new LiquidTurret("centigrade"){{
-            requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGlass, 60, Items.silicon, 120));
+            requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGel, 60, Items.silicon, 120));
             ammo(
                 AridSectorLiquids.biofluid, new BasicBulletType(){{
                     lifetime = 40f;
