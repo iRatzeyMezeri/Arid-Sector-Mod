@@ -527,6 +527,46 @@ public class AridSectorBlocks {
                                     shieldDamageMultiplier = 0.2f;
                                 }};
                         }};
+                    }},
+                AridSectorItems.cobalt, new BasicBulletType(12f, 72){{
+                        Color cobalt = Color.valueOf("8065c4");
+                        width = 9f;
+                        hitSize = 7f;
+                        height = 14f;
+                        lifetime = 20f;
+                        shootEffect = sfe;
+                        smokeEffect = Fx.shootBigSmoke;
+                        ammoMultiplier = 1;
+                        pierce = false;
+                        pierceBuilding = true;
+                        hitColor = backColor = trailColor = cobalt;
+                        frontColor = Color.white;
+                        trailWidth = 1.5f;
+                        trailLength = 5;
+                        hitEffect = despawnEffect = Fx.hitBulletColor;
+                        buildingDamageMultiplier = 0.3f;
+                        fragBullets = 4;
+                        fragAngle = 60;
+                        fragOnHit = true;
+                        fragOnAbsorb = true;
+                        fragBullet = new LightningBulletType(){{
+                                damage = 8;
+                                lightningLength = 6.5f;
+                                collidesAir = true;
+                                buildingDamageMultiplier = 0.4f;
+                                pierceCap = 5;
+
+                                lightningType = new BulletType(0.0001f, 0f) {{
+                                    lifetime = Fx.lightning.lifetime;
+                                    hitEffect = despawnEffect = Fx.hitBulletColor;
+                                    status = StatusEffects.shocked;
+                                    hittable = false;
+                                    lightColor = cobalt;
+                                    collidesAir = true;
+                                    buildingDamageMultiplier = 0.4f;
+                                    shieldDamageMultiplier = 0.2f;
+                                }};
+                        }};
                     }}
             );
 
