@@ -708,7 +708,7 @@ public class AridSectorBlocks {
             requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGel, 60, Items.silicon, 120));
             ammo(
                 AridSectorLiquids.biofluid, new BasicBulletType(){{
-                    lifetime = 40f;
+                    lifetime = 20f;
                     speed = 4f;
                     knockback = 1.7f;
                     drag = 0.001f;
@@ -721,7 +721,7 @@ public class AridSectorBlocks {
                     ammoMultiplier = 0.4f;
                     statusDuration = 60f * 4f;
                     status = StatusEffects.burning;
-                    damage = 4f;
+                    damage = 12f;
                     layer = Layer.bullet - 2f;
                 }}
             );
@@ -742,7 +742,7 @@ public class AridSectorBlocks {
             liquidCapacity = 50f;
             useColor = ASPal.accentedL;
             shootEffect = Fx.shootBigColor;
-            range = 160f;
+            range = 80f;
             health = 840;
         }};
 
