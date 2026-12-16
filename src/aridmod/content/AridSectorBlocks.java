@@ -702,10 +702,10 @@ public class AridSectorBlocks {
             coolant = consume(new ConsumeLiquid(Liquids.water, 15f / 60f));
         }};
         
-        centigrade = new LiquidTurret("tsunami"){{
-            requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGlass, 60, Items.silicon, 120)));
+        centigrade = new LiquidTurret("centigrade"){{
+            requirements(Category.turret, with(AridSectorItems.carapace, 30, AridSectorItems.opticGlass, 60, Items.silicon, 120));
             ammo(
-                AridSectorLiquids.biofluid, new BasicBulletType{{
+                AridSectorLiquids.biofluid, new BasicBulletType(){{
                     lifetime = 40f;
                     speed = 4f;
                     knockback = 1.7f;
