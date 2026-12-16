@@ -528,7 +528,7 @@ public class AridSectorBlocks {
                                 }};
                         }};
                     }},
-                AridSectorItems.cobalt, new BasicBulletType(12f, 72){{
+                AridSectorItems.cobalt, new BasicBulletType(6f, 108){{
                         Color cobalt = Color.valueOf("8065c4");
                         width = 9f;
                         hitSize = 7f;
